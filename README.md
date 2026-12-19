@@ -24,15 +24,15 @@ If you work across multiple GPU nodes or remote machines running JupyterLab, you
 ```mermaid
 flowchart LR
     Browser["Desktop / Mobile Browser<br/>Split-Pane Dock · xterm.js · Touch Keypad"]
-    JLX["JLabX (JLX) Control Plane<br/>FastAPI · Encrypted Token Vault · SQLite<br/>WS Proxy & History Replay Compaction"]
+    JLX["JLabX (JLX) Control Plane<br/>FastAPI · Encrypted Token Vault · SQLite<br/>WS Proxy and History Replay Compaction"]
     HostA["Host A<br/>Native JupyterLab"]
     HostB["Host B<br/>Native JupyterLab"]
     HostC["Host C<br/>Native JupyterLab"]
 
-    Browser <-->|"WebSocket / HTTP Fallback"| JLX
-    JLX <-->|"Authenticated Proxy"| HostA
-    JLX <-->|"Authenticated Proxy"| HostB
-    JLX <-->|"Authenticated Proxy"| HostC
+    Browser -->|"WebSocket / HTTP Fallback"| JLX
+    JLX -->|"Authenticated Proxy"| HostA
+    JLX -->|"Authenticated Proxy"| HostB
+    JLX -->|"Authenticated Proxy"| HostC
 ```
 
 ---

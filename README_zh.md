@@ -29,10 +29,10 @@ flowchart LR
     HostB["机器 B<br/>原生 JupyterLab"]
     HostC["机器 C<br/>原生 JupyterLab"]
 
-    Browser <-->|"WebSocket / HTTP 自动降级"| JLX
-    JLX <-->|"服务端鉴权代理"| HostA
-    JLX <-->|"服务端鉴权代理"| HostB
-    JLX <-->|"服务端鉴权代理"| HostC
+    Browser -->|"WebSocket / HTTP 自动降级"| JLX
+    JLX -->|"服务端鉴权代理"| HostA
+    JLX -->|"服务端鉴权代理"| HostB
+    JLX -->|"服务端鉴权代理"| HostC
 ```
 
 ---
