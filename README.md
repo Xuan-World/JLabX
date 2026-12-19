@@ -21,19 +21,9 @@ If you work across multiple GPU nodes or remote machines running JupyterLab, you
 
 **JLabX (JLX)** sits lightly in front of your existing JupyterLab servers—**without replacing or modifying Jupyter Server**—giving you one fast, cohesive workspace for terminals, files, and host telemetry across every machine.
 
-```mermaid
-flowchart LR
-    Browser["Desktop / Mobile Browser<br/>Split-Pane Dock · xterm.js · Touch Keypad"]
-    JLX["JLabX (JLX) Control Plane<br/>FastAPI · Encrypted Token Vault · SQLite<br/>WS Proxy and History Replay Compaction"]
-    HostA["Host A<br/>Native JupyterLab"]
-    HostB["Host B<br/>Native JupyterLab"]
-    HostC["Host C<br/>Native JupyterLab"]
-
-    Browser -->|"WebSocket / HTTP Fallback"| JLX
-    JLX -->|"Authenticated Proxy"| HostA
-    JLX -->|"Authenticated Proxy"| HostB
-    JLX -->|"Authenticated Proxy"| HostC
-```
+<p align="center">
+  <img src="./assets/jlabx-preview.svg" alt="JLabX (JLX) multi-machine split-pane terminal workspace preview" width="100%">
+</p>
 
 ---
 

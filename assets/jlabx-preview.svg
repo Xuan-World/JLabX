@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-label="JLabX (JLX) multi-machine split-pane terminal workspace preview">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1218"/>
+      <stop offset="55%" stop-color="#101b22"/>
+      <stop offset="100%" stop-color="#0d161b"/>
+    </linearGradient>
+    <linearGradient id="accentGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="phoneGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e2a34"/>
+      <stop offset="100%" stop-color="#0c1318"/>
+    </linearGradient>
+    <filter id="appShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="phoneShadow" x="-20%" y="-12%" width="140%" height="132%">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+    <clipPath id="appClip">
+      <rect x="44" y="42" width="1020" height="584" rx="14"/>
+    </clipPath>
+    <clipPath id="phoneScreenClip">
+      <rect x="920" y="218" width="236" height="416" rx="22"/>
+    </clipPath>
+    <style>
+      .ui { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "PingFang SC", sans-serif; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="680" fill="url(#bgGrad)"/>
+  <circle cx="210" cy="110" r="240" fill="#2dd4bf" fill-opacity="0.06"/>
+  <circle cx="1010" cy="540" r="260" fill="#0ea5e9" fill-opacity="0.07"/>
+
+  <!-- Subtle Grid Dots -->
+  <g fill="#2dd4bf" fill-opacity="0.06">
+    <circle cx="80" cy="24" r="1.5"/><circle cx="140" cy="24" r="1.5"/><circle cx="200" cy="24" r="1.5"/>
+    <circle cx="1020" cy="656" r="1.5"/><circle cx="1080" cy="656" r="1.5"/><circle cx="1140" cy="656" r="1.5"/>
+  </g>
+
+  <!-- Desktop App Window -->
+  <g filter="url(#appShadow)">
+    <rect x="44" y="42" width="1020" height="584" rx="14" fill="#13161c" stroke="#2a313d" stroke-width="1.2"/>
+  </g>
+
+  <g clip-path="url(#appClip)">
+    <!-- Top Window Bar -->
+    <rect x="44" y="42" width="1020" height="44" fill="#161a22"/>
+    <line x1="44" y1="86" x2="1064" y2="86" stroke="#252b36" stroke-width="1"/>
+
+    <!-- Window Controls -->
+    <circle cx="68" cy="64" r="5" fill="#ef4444" fill-opacity="0.85"/>
+    <circle cx="86" cy="64" r="5" fill="#f59e0b" fill-opacity="0.85"/>
+    <circle cx="104" cy="64" r="5" fill="#22c55e" fill-opacity="0.85"/>
+
+    <!-- Brand Mark -->
+    <rect x="128" y="53" width="22" height="22" rx="6" fill="#0d9488"/>
+    <text x="139" y="68" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#f0fdfa">JX</text>
+    <text x="158" y="68" class="ui" font-size="13.5" font-weight="700" fill="#f4f4f5">JLabX</text>
+    <text x="200" y="68" class="ui" font-size="11.5" fill="#71717a">Multi-Host Workbench</text>
+
+    <!-- Preset & Desktop Pills -->
+    <g transform="translate(360, 52)">
+      <rect width="84" height="24" rx="6" fill="#1e2932" stroke="#2dd4bf" stroke-opacity="0.45"/>
+      <text x="42" y="16" text-anchor="middle" class="ui" font-size="11" font-weight="600" fill="#5eead4">Desktop 1</text>
+      <rect x="92" width="84" height="24" rx="6" fill="#1b2029" stroke="#2b3240"/>
+      <text x="134" y="16" text-anchor="middle" class="ui" font-size="11" fill="#9ca3af">Train Loop</text>
+      <rect x="184" width="26" height="24" rx="6" fill="#1b2029" stroke="#2b3240"/>
+      <text x="197" y="16" text-anchor="middle" class="ui" font-size="13" fill="#9ca3af">+</text>
+    </g>
+
+    <!-- Top Right Controls -->
+    <g transform="translate(918, 52)">
+      <rect width="62" height="24" rx="6" fill="#1b2029" stroke="#2b3240"/>
+      <text x="31" y="16" text-anchor="middle" class="ui" font-size="11" fill="#d4d4d8">Files</text>
+      <rect x="70" width="60" height="24" rx="6" fill="#1b2029" stroke="#2b3240"/>
+      <text x="100" y="16" text-anchor="middle" class="ui" font-size="11" fill="#d4d4d8">Host</text>
+    </g>
+
+    <!-- Left Sidebar -->
+    <rect x="44" y="86" width="224" height="540" fill="#151921"/>
+    <line x1="268" y1="86" x2="268" y2="626" stroke="#252b36" stroke-width="1"/>
+
+    <!-- Sidebar Header -->
+    <text x="60" y="112" class="ui" font-size="11" font-weight="650" letter-spacing="0.4" fill="#9ca3af">HOSTS &amp; TERMINALS</text>
+    <rect x="218" y="99" width="18" height="18" rx="4" fill="#1f2633"/>
+    <text x="227" y="112" text-anchor="middle" class="ui" font-size="12" fill="#9ca3af">↻</text>
+    <rect x="240" y="99" width="18" height="18" rx="4" fill="#1f2633"/>
+    <text x="249" y="112" text-anchor="middle" class="ui" font-size="12" fill="#2dd4bf">+</text>
+
+    <!-- Host A -->
+    <g transform="translate(56, 128)">
+      <rect width="200" height="26" rx="6" fill="#1a202a"/>
+      <circle cx="12" cy="13" r="3.5" fill="#22c55e"/>
+      <text x="23" y="17" class="ui" font-size="12" font-weight="600" fill="#f4f4f5">gpu-node-a</text>
+      <text x="190" y="16" text-anchor="end" class="mono" font-size="9.5" fill="#71717a">1N · 8G</text>
+    </g>
+    <!-- Host A Terminals -->
+    <g transform="translate(64, 160)">
+      <rect width="192" height="26" rx="6" fill="#1e2d33" stroke="#2dd4bf" stroke-opacity="0.3"/>
+      <!-- Orange Marked Icon -->
+      <rect x="9" y="7" width="12" height="11" rx="2" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+      <path d="M12 10.5l2.5 2-2.5 2" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="28" y="17" class="mono" font-size="11.5" fill="#5eead4">train-sft</text>
+      <circle cx="180" cy="13" r="2.5" fill="#22c55e"/>
+    </g>
+    <g transform="translate(64, 190)">
+      <rect width="192" height="26" rx="6" fill="transparent"/>
+      <rect x="9" y="7" width="12" height="11" rx="2" fill="none" stroke="#22c55e" stroke-width="1.4"/>
+      <path d="M12 10.5l2.5 2-2.5 2" fill="none" stroke="#22c55e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="28" y="17" class="mono" font-size="11.5" fill="#d4d4d8">gpu-watch</text>
+    </g>
+    <g transform="translate(64, 220)">
+      <rect width="192" height="24" rx="6" fill="transparent"/>
+      <rect x="9" y="6.5" width="12" height="11" rx="2" fill="none" stroke="#71717a" stroke-width="1.3"/>
+      <path d="M12 10l2.5 2-2.5 2" fill="none" stroke="#71717a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="28" y="16" class="mono" font-size="11.5" fill="#9ca3af">eval-bench</text>
+    </g>
+
+    <!-- Host B -->
+    <g transform="translate(56, 260)">
+      <rect width="200" height="26" rx="6" fill="#1a202a"/>
+      <circle cx="12" cy="13" r="3.5" fill="#22c55e"/>
+      <text x="23" y="17" class="ui" font-size="12" font-weight="600" fill="#f4f4f5">gpu-node-b</text>
+      <text x="190" y="16" text-anchor="end" class="mono" font-size="9.5" fill="#71717a">1N · 8G</text>
+    </g>
+    <g transform="translate(64, 292)">
+      <rect width="192" height="26" rx="6" fill="#1c242b"/>
+      <rect x="9" y="7" width="12" height="11" rx="2" fill="none" stroke="#22c55e" stroke-width="1.4"/>
+      <path d="M12 10.5l2.5 2-2.5 2" fill="none" stroke="#22c55e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="28" y="17" class="mono" font-size="11.5" fill="#5eead4">vllm-serve</text>
+      <circle cx="180" cy="13" r="2.5" fill="#22c55e"/>
+    </g>
+    <g transform="translate(64, 322)">
+      <rect width="192" height="24" rx="6" fill="transparent"/>
+      <rect x="9" y="6.5" width="12" height="11" rx="2" fill="none" stroke="#71717a" stroke-width="1.3"/>
+      <path d="M12 10l2.5 2-2.5 2" fill="none" stroke="#71717a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="28" y="16" class="mono" font-size="11.5" fill="#9ca3af">data-prep</text>
+    </g>
+
+    <!-- Host C (Offline / Compact) -->
+    <g transform="translate(56, 362)">
+      <rect width="200" height="26" rx="6" fill="#1a202a"/>
+      <circle cx="12" cy="13" r="3.5" fill="#22c55e"/>
+      <text x="23" y="17" class="ui" font-size="12" font-weight="600" fill="#f4f4f5">dev-box</text>
+      <text x="190" y="16" text-anchor="end" class="mono" font-size="9.5" fill="#71717a">1N · 0G</text>
+    </g>
+    <g transform="translate(64, 394)">
+      <rect width="192" height="26" rx="6" fill="#1c242b"/>
+      <rect x="9" y="7" width="12" height="11" rx="2" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+      <path d="M12 10.5l2.5 2-2.5 2" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="28" y="17" class="mono" font-size="11.5" fill="#5eead4">main-shell</text>
+      <circle cx="180" cy="13" r="2.5" fill="#22c55e"/>
+    </g>
+    <g transform="translate(64, 426)">
+      <text x="10" y="14" class="ui" font-size="10.5" fill="#71717a">▸ 4 folded terminals</text>
+    </g>
+
+    <!-- Sidebar Bottom Status Card -->
+    <g transform="translate(56, 540)">
+      <rect width="200" height="70" rx="8" fill="#181e28" stroke="#262f3d"/>
+      <text x="12" y="21" class="ui" font-size="10.5" font-weight="650" fill="#a1a1aa">ENV SYNC</text>
+      <rect x="140" y="9" width="48" height="16" rx="8" fill="#0d9488" fill-opacity="0.22"/>
+      <text x="164" y="20" text-anchor="middle" class="ui" font-size="9.5" font-weight="600" fill="#5eead4">Synced</text>
+      <circle cx="16" cy="40" r="3" fill="#22c55e"/>
+      <text x="26" y="43" class="mono" font-size="10" fill="#d4d4d8">gpu-node-a  a45793a</text>
+      <circle cx="16" cy="56" r="3" fill="#22c55e"/>
+      <text x="26" y="59" class="mono" font-size="10" fill="#d4d4d8">gpu-node-b  a45793a</text>
+    </g>
+
+    <!-- Main Dock Stage -->
+    <rect x="268" y="86" width="796" height="540" fill="#0e1217"/>
+
+    <!-- LEFT TOP PANE (gpu-node-a: train-sft) -->
+    <g>
+      <rect x="280" y="98" width="410" height="292" rx="10" fill="#0d171c" stroke="#2dd4bf" stroke-opacity="0.48" stroke-width="1.2"/>
+      <!-- Tab Bar -->
+      <path d="M280 108 a10 10 0 0 1 10 -10 h390 a10 10 0 0 1 10 10 v24 h-410 z" fill="#132229"/>
+      <line x1="280" y1="132" x2="690" y2="132" stroke="#1f3640" stroke-width="1"/>
+      <!-- Active Tab -->
+      <rect x="288" y="103" width="142" height="29" rx="6" fill="#0d171c"/>
+      <circle cx="300" cy="117" r="3" fill="#f59e0b"/>
+      <text x="310" y="121" class="mono" font-size="11" fill="#e6f2ee">a · train-sft</text>
+      <text x="418" y="121" class="ui" font-size="11" fill="#718b86">×</text>
+      <!-- Inactive Tab -->
+      <text x="444" y="121" class="mono" font-size="11" fill="#7b9691">a · eval-bench</text>
+      <!-- Corner HUD Badge inside Tab Bar (no text overlap) -->
+      <rect x="602" y="107" width="46" height="17" rx="4" fill="#101f26" stroke="#2d544f"/>
+      <circle cx="611" cy="115.5" r="2.5" fill="#22c55e"/>
+      <text x="618" y="119" class="ui" font-size="9.5" fill="#9fc6bc">Live</text>
+      <text x="674" y="121" text-anchor="end" class="ui" font-size="12" fill="#7b9691">□</text>
+
+      <!-- Terminal Content -->
+      <g class="mono" font-size="11">
+        <text x="296" y="160" fill="#5eead4">root@gpu-node-a</text>
+        <text x="404" y="160" fill="#7b9691">~/train</text>
+        <text x="458" y="160" fill="#e6f2ee">$ torchrun train.py</text>
+        <text x="296" y="185" fill="#9ca3af">[INFO] Loading model shards (8/8) ... 3.2s</text>
+        <text x="296" y="209" fill="#9ca3af">[INFO] batch=128 · seq_len=8192 · bf16</text>
+        <text x="296" y="236" fill="#e6f2ee">step <tspan fill="#5eead4">0420</tspan>/1000  loss=<tspan fill="#fde68a">1.384</tspan>  tok/s=142.6k</text>
+        <text x="296" y="259" fill="#e6f2ee">step <tspan fill="#5eead4">0430</tspan>/1000  loss=<tspan fill="#fde68a">1.341</tspan>  tok/s=143.1k</text>
+        <text x="296" y="282" fill="#e6f2ee">step <tspan fill="#5eead4">0440</tspan>/1000  loss=<tspan fill="#fde68a">1.298</tspan>  tok/s=142.9k</text>
+        <text x="296" y="310" fill="#86efac">✓ Checkpoint saved: ckpt/step_0000440</text>
+        <rect x="296" y="328" width="248" height="9" rx="4.5" fill="#1b3038"/>
+        <rect x="296" y="328" width="110" height="9" rx="4.5" fill="#2dd4bf"/>
+        <text x="556" y="336" fill="#5eead4">44%  eta 18m</text>
+        <rect x="296" y="352" width="7" height="14" fill="#2dd4bf"/>
+      </g>
+    </g>
+
+    <!-- LEFT BOTTOM PANE (gpu-node-b: vllm-serve) -->
+    <g>
+      <rect x="280" y="400" width="410" height="214" rx="10" fill="#0d171c" stroke="#223540" stroke-width="1"/>
+      <path d="M280 410 a10 10 0 0 1 10 -10 h390 a10 10 0 0 1 10 10 v24 h-410 z" fill="#121e25"/>
+      <line x1="280" y1="434" x2="690" y2="434" stroke="#1d3039" stroke-width="1"/>
+      <rect x="288" y="405" width="146" height="29" rx="6" fill="#0d171c"/>
+      <circle cx="300" cy="419" r="3" fill="#22c55e"/>
+      <text x="310" y="423" class="mono" font-size="11" fill="#e6f2ee">b · vllm-serve</text>
+      <text x="422" y="423" class="ui" font-size="11" fill="#718b86">×</text>
+
+      <g class="mono" font-size="11">
+        <text x="296" y="460" fill="#5eead4">root@gpu-node-b</text>
+        <text x="404" y="460" fill="#7b9691">~/serve</text>
+        <text x="458" y="460" fill="#e6f2ee">$ python -m sglang --port 30000</text>
+        <text x="296" y="485" fill="#86efac">INFO:  Uvicorn running on http://0.0.0.0:30000</text>
+        <text x="296" y="509" fill="#9ca3af">POST /v1/chat/completions  <tspan fill="#86efac">200 OK</tspan>  1.42s  88 tok/s</text>
+        <text x="296" y="532" fill="#9ca3af">POST /v1/chat/completions  <tspan fill="#86efac">200 OK</tspan>  0.96s  94 tok/s</text>
+        <text x="296" y="555" fill="#9ca3af">GET  /health               <tspan fill="#86efac">200 OK</tspan>  2ms</text>
+        <text x="296" y="584" fill="#5eead4">GPU Util</text>
+        <text x="360" y="584" fill="#e6f2ee">92%   VRAM 68.4 / 80.0 GiB   Temp 61°C</text>
+      </g>
+    </g>
+
+    <!-- RIGHT PANE (dev-box: main-shell) -->
+    <g>
+      <rect x="700" y="98" width="352" height="516" rx="10" fill="#0d171c" stroke="#223540" stroke-width="1"/>
+      <path d="M700 108 a10 10 0 0 1 10 -10 h332 a10 10 0 0 1 10 10 v24 h-352 z" fill="#121e25"/>
+      <line x1="700" y1="132" x2="1052" y2="132" stroke="#1d3039" stroke-width="1"/>
+      <rect x="708" y="103" width="144" height="29" rx="6" fill="#0d171c"/>
+      <circle cx="720" cy="117" r="3" fill="#f59e0b"/>
+      <text x="730" y="121" class="mono" font-size="11" fill="#e6f2ee">dev · main-shell</text>
+      <text x="840" y="121" class="ui" font-size="11" fill="#718b86">×</text>
+
+      <g class="mono" font-size="10.8">
+        <text x="716" y="158" fill="#5eead4">dev-box</text>
+        <text x="768" y="158" fill="#7b9691">~/JLabX</text>
+        <text x="822" y="158" fill="#e6f2ee">$ git status -sb</text>
+        <text x="716" y="180" fill="#86efac">## master...origin/master</text>
+        <text x="716" y="208" fill="#5eead4">dev-box</text>
+        <text x="768" y="208" fill="#7b9691">~/JLabX</text>
+        <text x="822" y="208" fill="#e6f2ee">$ uv run pytest</text>
+        <text x="716" y="230" fill="#9ca3af">collecting ... 98 items</text>
+        <text x="716" y="252" fill="#86efac">Ran 98 tests in 2.51s  OK</text>
+        <text x="716" y="280" fill="#5eead4">dev-box</text>
+        <text x="768" y="280" fill="#7b9691">~/JLabX</text>
+        <text x="822" y="280" fill="#e6f2ee">$ jlx ls</text>
+        <!-- Crisp Vector Status Rows (above mobile overlap) -->
+        <rect x="716" y="294" width="176" height="86" rx="6" fill="#101f26" stroke="#223b45"/>
+        <text x="728" y="314" fill="#9ca3af" font-size="10">HOST</text>
+        <text x="878" y="314" text-anchor="end" fill="#9ca3af" font-size="10">STATE</text>
+        <line x1="716" y1="322" x2="892" y2="322" stroke="#1f3640"/>
+        <text x="728" y="340" fill="#e6f2ee" font-size="10.5">gpu-node-a</text>
+        <text x="878" y="340" text-anchor="end" fill="#86efac" font-size="10">online</text>
+        <text x="728" y="357" fill="#e6f2ee" font-size="10.5">gpu-node-b</text>
+        <text x="878" y="357" text-anchor="end" fill="#86efac" font-size="10">online</text>
+        <text x="728" y="373" fill="#e6f2ee" font-size="10.5">dev-box</text>
+        <text x="878" y="373" text-anchor="end" fill="#86efac" font-size="10">online</text>
+      </g>
+    </g>
+
+    <!-- Resize Dividers Highlight -->
+    <rect x="694" y="320" width="2" height="58" rx="1" fill="#2dd4bf" fill-opacity="0.45"/>
+    <rect x="456" y="394" width="58" height="2" rx="1" fill="#2dd4bf" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Floating Mobile Preview Frame -->
+  <g filter="url(#phoneShadow)">
+    <rect x="910" y="208" width="256" height="436" rx="30" fill="url(#phoneGlow)" stroke="#3a4a58" stroke-width="2"/>
+  </g>
+  <g clip-path="url(#phoneScreenClip)">
+    <rect x="920" y="218" width="236" height="416" fill="#0d171c"/>
+    <!-- Dynamic Island / Notch -->
+    <rect x="1006" y="226" width="64" height="16" rx="8" fill="#070c0f"/>
+    <!-- Mobile Header -->
+    <rect x="920" y="248" width="236" height="32" fill="#132229"/>
+    <line x1="920" y1="280" x2="1156" y2="280" stroke="#1f3640"/>
+    <circle cx="934" cy="264" r="3" fill="#22c55e"/>
+    <text x="944" y="268" class="mono" font-size="10.5" font-weight="600" fill="#e6f2ee">gpu-node-a · train-sft</text>
+    <!-- Crisp Vector Lock Icon -->
+    <g transform="translate(1133, 257)" fill="none" stroke="#f59e0b" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="5.5" width="9" height="7" rx="1.5"/>
+      <path d="M3 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/>
+    </g>
+
+    <!-- Mobile Terminal Content -->
+    <g class="mono" font-size="9.5">
+      <text x="932" y="302" fill="#9ca3af">step 0420  loss=1.384</text>
+      <text x="932" y="320" fill="#9ca3af">step 0430  loss=1.341</text>
+      <text x="932" y="338" fill="#e6f2ee">step <tspan fill="#5eead4">0440</tspan>  loss=<tspan fill="#fde68a">1.298</tspan></text>
+      <text x="932" y="360" fill="#86efac">✓ saved step_0000440</text>
+      <rect x="932" y="374" width="166" height="7" rx="3.5" fill="#1b3038"/>
+      <rect x="932" y="374" width="74" height="7" rx="3.5" fill="#2dd4bf"/>
+      <text x="1106" y="381" fill="#5eead4" font-size="9">44%</text>
+      <text x="932" y="408" fill="#5eead4">$</text>
+      <rect x="942" y="399" width="5.5" height="11" fill="#2dd4bf"/>
+    </g>
+
+    <!-- Mobile Virtual Keypad -->
+    <rect x="920" y="476" width="236" height="158" fill="#111e24"/>
+    <line x1="920" y1="476" x2="1156" y2="476" stroke="#223842"/>
+    <!-- Quick Input -->
+    <rect x="928" y="486" width="166" height="28" rx="4" fill="#0b1418" stroke="#2a4550"/>
+    <text x="936" y="504" class="mono" font-size="9.5" fill="#6b8581">Type command…</text>
+    <rect x="1100" y="486" width="48" height="28" rx="4" fill="#136f63"/>
+    <text x="1124" y="504" text-anchor="middle" class="ui" font-size="10" font-weight="600" fill="#f0fdfa">Send</text>
+
+    <!-- Row 1 Keys -->
+    <g transform="translate(928, 522)" class="mono" font-size="9" font-weight="600" fill="#d6e7e2">
+      <rect width="34" height="26" rx="4" fill="#182a31" stroke="#2a4550"/><text x="17" y="16" text-anchor="middle">ESC</text>
+      <rect x="38" width="34" height="26" rx="4" fill="#182a31" stroke="#2a4550"/><text x="55" y="16" text-anchor="middle">TAB</text>
+      <rect x="76" width="36" height="26" rx="4" fill="#182a31" stroke="#2a4550"/><text x="94" y="16" text-anchor="middle">CTRL</text>
+      <rect x="116" width="30" height="26" rx="4" fill="#2c1a1e" stroke="#5b3034"/><text x="131" y="16" text-anchor="middle" fill="#fca5a5">^C</text>
+      <rect x="150" width="21" height="26" rx="4" fill="#182a31" stroke="#2a4550"/><text x="160.5" y="16" text-anchor="middle">↑</text>
+      <rect x="175" width="21" height="26" rx="4" fill="#182a31" stroke="#2a4550"/><text x="185.5" y="16" text-anchor="middle">↓</text>
+      <rect x="200" width="20" height="26" rx="4" fill="#182a31" stroke="#2a4550"/><text x="210" y="16" text-anchor="middle">→</text>
+    </g>
+
+    <!-- Row 2 Keys (with highlighted PgUp / PgDn) -->
+    <g transform="translate(928, 554)" class="mono" font-size="9" font-weight="600" fill="#d6e7e2">
+      <rect width="40" height="26" rx="4" fill="#1d4e56" stroke="#2dd4bf"/><text x="20" y="16" text-anchor="middle" fill="#f0fdfa">PgUp</text>
+      <rect x="44" width="40" height="26" rx="4" fill="#1d4e56" stroke="#2dd4bf"/><text x="64" y="16" text-anchor="middle" fill="#f0fdfa">PgDn</text>
+      <rect x="88" width="28" height="26" rx="4" fill="#182a31" stroke="#2a4550"/><text x="102" y="16" text-anchor="middle">^D</text>
+      <rect x="120" width="38" height="26" rx="4" fill="#182a31" stroke="#2a4550"/><text x="139" y="16" text-anchor="middle">^A d</text>
+      <rect x="162" width="32" height="26" rx="4" fill="#182a31" stroke="#2a4550"/><text x="178" y="16" text-anchor="middle">End</text>
+      <rect x="198" width="22" height="26" rx="4" fill="#182a31" stroke="#2a4550"/><text x="209" y="16" text-anchor="middle">↵</text>
+    </g>
+
+    <!-- Mobile Bottom Pill Indicator -->
+    <rect x="998" y="618" width="80" height="4" rx="2" fill="#4b646e"/>
+    <!-- Mobile Tag -->
+    <text x="1038" y="599" text-anchor="middle" class="ui" font-size="8.5" fill="#6b8581">PTY-Locked · Smooth Scroll</text>
+  </g>
+</svg>

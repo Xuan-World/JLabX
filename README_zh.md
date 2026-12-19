@@ -21,19 +21,9 @@
 
 **JLabX (JLX)** 是架在现有 JupyterLab 之上的轻量控制面与可视化工作台——**不替代也不修改任何机器上的 Jupyter Server**，只需粘贴已有 JupyterLab 链接，即可在一个页面里统一管理所有机器的终端、文件与硬件状态。
 
-```mermaid
-flowchart LR
-    Browser["桌面端 / 移动端浏览器<br/>自由分屏 Dock · xterm.js · 虚拟键盘"]
-    JLX["JLabX (JLX) 控制面<br/>FastAPI · 凭据加密库 · SQLite<br/>WS 代理与历史回放压缩"]
-    HostA["机器 A<br/>原生 JupyterLab"]
-    HostB["机器 B<br/>原生 JupyterLab"]
-    HostC["机器 C<br/>原生 JupyterLab"]
-
-    Browser -->|"WebSocket / HTTP 自动降级"| JLX
-    JLX -->|"服务端鉴权代理"| HostA
-    JLX -->|"服务端鉴权代理"| HostB
-    JLX -->|"服务端鉴权代理"| HostC
-```
+<p align="center">
+  <img src="./assets/jlabx-preview.svg" alt="JLabX (JLX) 多机分屏终端与移动端工作台界面预览" width="100%">
+</p>
 
 ---
 
