@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>文件 · JLX</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/viewer.css?v=4">
+  <script>
+    (() => {
+      const FONT_PRESETS = {
+        'jupyter-native': 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+        'plex-jetbrains': '"IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+        'sf-menlo': 'SFMono-Regular, "SF Mono", Menlo, Monaco, ui-monospace, monospace',
+        'cascadia-consolas': '"Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace',
+        'fira-source': '"Fira Code", "Source Code Pro", ui-monospace, monospace',
+      };
+      const syncTypography = () => {
+        try {
+          const ui = JSON.parse(localStorage.getItem('jlx:ui:v1') || '{}') || {};
+          const ts = ui.termSettings || {};
+          const rawSize = Number(ts.fontSize ?? ui.termFontSize);
+          const isMobileHost = (window.parent?.innerWidth || window.innerWidth) <= 640;
+          const size = Number.isFinite(rawSize) && rawSize >= 10 && rawSize <= 24
+            ? Math.round(rawSize)
+            : (isMobileHost ? 12 : 13);
+          document.documentElement.style.setProperty('--editor-font-size', `${size}px`);
+          const fam = FONT_PRESETS[ts.fontFamilyId];
+          if (fam) document.documentElement.style.setProperty('--editor-mono', fam);
+        } catch {}
+      };
+      const syncTheme = () => {
+        try {
+          const parentTheme = window.parent !== window && window.parent.document?.documentElement?.dataset?.theme;
+          if (parentTheme) {
+            document.documentElement.dataset.theme = parentTheme;
+            return;
+          }
+        } catch {}
+        try {
+          const ui = JSON.parse(localStorage.getItem('jlx:ui:v1') || '{}');
+          document.documentElement.dataset.theme = ui.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        } catch {}
+      };
+      const syncAll = () => { syncTheme(); syncTypography(); };
+      syncAll();
+      window.addEventListener('storage', syncAll);
+      try {
+        if (window.parent !== window && window.parent.document?.documentElement) {
+          const obs = new MutationObserver(syncTheme);
+          obs.observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+          window.parent.addEventListener('jlx:term-settings', syncTypography);
+          window.addEventListener('pagehide', () => {
+            obs.disconnect();
+            try { window.parent.removeEventListener('jlx:term-settings', syncTypography); } catch {}
+          }, { once: true });
+        }
+      } catch {}
+    })();
+  </script>
+  <script defer src="/viewer.js?v=3"></script>
+</head>
+<body>
+  <header class="v-bar">
+    <div class="v-meta">
+      <span id="v-dirty" class="v-dirty" hidden title="有未保存的修改">●</span>
+      <span id="v-path" class="v-path">正在加载…</span>
+      <span id="v-status" class="v-status" role="status"></span>
+    </div>
+    <div class="v-actions">
+      <button id="v-reload" type="button" title="重新读取远端文件">↻ 刷新</button>
+      <button id="v-copy" type="button" hidden title="复制全部文本">复制</button>
+      <button id="v-save" type="button" class="v-primary" hidden disabled title="保存修改 (Ctrl+S / Cmd+S)">保存</button>
+      <a id="v-native" class="v-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden title="在原生 JupyterLab 中打开">原生 Lab ↗</a>
+    </div>
+  </header>
+
+  <main id="v-main" class="v-main"></main>
+</body>
+</html>

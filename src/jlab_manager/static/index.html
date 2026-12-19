@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>JLX · 多机终端与 JupyterLab 工作台</title>
+  <meta name="apple-mobile-web-app-title" content="JLX">
+  <meta name="theme-color" content="#0d171c">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1">
+  <link rel="manifest" href="/manifest.webmanifest?v=1">
+  <link rel="stylesheet" href="/vendor/xterm.css">
+  <link rel="stylesheet" href="/terminal.css?v=23">
+  <link rel="stylesheet" href="/app.css?v=36">
+  <link rel="stylesheet" href="/dock.css?v=24">
+  <link rel="modulepreload" href="/dock.js?v=25">
+  <link rel="modulepreload" href="/term-widget.js?v=34">
+  <script>
+    (() => {
+      try {
+        const ui = JSON.parse(localStorage.getItem('jlx:ui:v1') || '{}');
+        const theme = ui.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch {}
+      try {
+        window.__JLX_BOOT__ = fetch('/api/v1/bootstrap', { cache: 'no-store' }).then(async r => {
+          if (!r.ok) return null;
+          return await r.json();
+        }).catch(() => null);
+      } catch {}
+    })();
+  </script>
+  <script defer src="/vendor/xterm.js"></script>
+  <script defer src="/vendor/xterm-addon-canvas.js"></script>
+  <script type="module" src="/app.js?v=59"></script>
+</head>
+<body>
+  <div id="boot" class="boot-screen" role="status">
+    <div class="boot-spinner" aria-hidden="true"></div>
+    <strong id="boot-message">正在启动工作台…</strong>
+    <button id="boot-retry" type="button" hidden>重新加载</button>
+    <noscript>请启用 JavaScript 以打开工作台。</noscript>
+  </div>
+
+  <div class="app-shell" id="shell" hidden>
+    <button class="drawer-scrim" id="drawer-scrim" type="button" aria-label="关闭侧栏" hidden></button>
+
+    <!-- Codex / Gemini Style Unified Left Sidebar -->
+    <aside class="sidebar" id="session-panel" aria-label="会话与机器导航">
+      <header class="sb-top">
+        <div class="sb-brand">
+          <span class="sb-logo" aria-hidden="true">
+            <svg class="sb-logo-ico" viewBox="0 0 18 18" fill="none"><path d="M3.2 5.2L7.4 9l-4.2 3.8" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.4 13h5.2" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round"/></svg>
+            JL<span>X</span>
+          </span>
+          <span class="sb-brand-name">多机工作台</span>
+        </div>
+        <button class="icon-btn" id="collapse-left" type="button" aria-label="收起侧栏" title="收起侧栏 (Alt+B)">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="13" height="12" rx="2.2"/><path d="M7.2 3v12"/></svg>
+        </button>
+      </header>
+
+      <div class="sb-cta-wrap">
+        <button class="sb-new-machine" id="add-machine" type="button">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>
+          <span>接入机器 / JupyterLab</span>
+        </button>
+      </div>
+
+      <div class="sb-scroll" id="sidebar-scroll">
+        <section class="sb-section">
+          <div class="sb-sec-head">
+            <h2>机器与活跃终端</h2>
+            <button id="refresh-sessions" type="button" class="sb-mini-btn" title="刷新所有会话" aria-label="刷新会话列表">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.7"/><path d="M13.5 2.8v2.7h-2.7"/></svg>
+            </button>
+          </div>
+          <div id="session-list" class="session-tree"></div>
+        </section>
+      </div>
+
+      <footer class="sb-foot">
+        <span id="sb-summary" class="sb-foot-meta">0 台机器</span>
+        <div class="sb-foot-acts">
+          <button class="icon-btn" id="settings-btn" type="button" aria-label="终端与外观设置" title="终端字体与设置">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="2.4"/><path d="M14.7 11.1a1.2 1.2 0 0 0 .24 1.32l.04.04a1.45 1.45 0 1 1-2.05 2.05l-.04-.04a1.2 1.2 0 0 0-1.32-.24 1.2 1.2 0 0 0-.73 1.1v.12a1.45 1.45 0 1 1-2.9 0v-.06a1.2 1.2 0 0 0-.78-1.1 1.2 1.2 0 0 0-1.32.24l-.04.04a1.45 1.45 0 1 1-2.05-2.05l.04-.04a1.2 1.2 0 0 0 .24-1.32 1.2 1.2 0 0 0-1.1-.73h-.12a1.45 1.45 0 1 1 0-2.9h.06a1.2 1.2 0 0 0 1.1-.78 1.2 1.2 0 0 0-.24-1.32l-.04-.04a1.45 1.45 0 1 1 2.05-2.05l.04.04a1.2 1.2 0 0 0 1.32.24h.06a1.2 1.2 0 0 0 .73-1.1v-.12a1.45 1.45 0 1 1 2.9 0v.06a1.2 1.2 0 0 0 .73 1.1 1.2 1.2 0 0 0 1.32-.24l.04-.04a1.45 1.45 0 1 1 2.05 2.05l-.04.04a1.2 1.2 0 0 0-.24 1.32v.06a1.2 1.2 0 0 0 1.1.73h.12a1.45 1.45 0 1 1 0 2.9h-.06a1.2 1.2 0 0 0-1.1.73z"/></svg>
+          </button>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色或浅色主题" title="切换深色/浅色主题">
+            <svg class="ico-sun" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 2v1.6M9 14.4V16M2 9h1.6M14.4 9H16M4.1 4.1l1.1 1.1M12.8 12.8l1.1 1.1M13.9 4.1l-1.1 1.1M5.2 12.8l-1.1 1.1"/></svg>
+            <svg class="ico-moon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 10.6A6 6 0 0 1 7.4 3.2a6.2 6.2 0 1 0 7.4 7.4z"/></svg>
+          </button>
+        </div>
+      </footer>
+
+      <div class="panel-resizer resizer-right" id="resize-left" role="separator" aria-orientation="vertical" aria-label="调整左侧栏宽度" title="拖动调整侧栏宽度，双击还原"></div>
+    </aside>
+
+    <!-- Central Snap-Tiling Window Stage -->
+    <main class="workspace">
+      <header class="workspace-head">
+        <div class="ws-left">
+          <button class="icon-btn" id="expand-left" type="button" aria-label="展开会话侧栏" title="展开会话侧栏 (Alt+B)">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+          </button>
+          <div class="workspace-title">
+            <span class="work-dot" id="workspace-dot" data-status="online"></span>
+            <strong id="workspace-name">工作台</strong>
+            <span id="window-count-pill" class="meta-pill" hidden>0 个窗口</span>
+            <span id="pin-summary" class="pin-summary" hidden></span>
+          </div>
+        </div>
+
+        <div class="ws-right">
+          <div class="tb-drop-wrap" id="snapshot-drop-wrap">
+            <button id="snapshot-menu-btn" type="button" class="toolbar-btn accent-subtle tb-drop-trigger" aria-haspopup="menu" aria-expanded="false" title="保存或恢复静态桌面快照存档点">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2.5h9a1 1 0 0 1 1 1v10l-5.5-3.2L2.5 13.5v-10a1 1 0 0 1 1-1z"/></svg>
+              <span>桌面快照</span>
+              <svg class="tb-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+            </button>
+            <div id="snapshot-popover" class="tb-popover" role="menu" hidden></div>
+          </div>
+
+          <div class="tb-drop-wrap" id="desktop-drop-wrap">
+            <button id="desktop-menu-btn" type="button" class="toolbar-btn tb-drop-trigger" aria-haspopup="menu" aria-expanded="false" title="新建或切换动态桌面">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="8.5" rx="1.2"/><path d="M5.5 13.5h5M8 11v2.5"/></svg>
+              <span>新建桌面</span>
+              <em id="current-desktop-tag" class="tb-sub-tag">桌面 1</em>
+              <svg class="tb-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+            </button>
+            <div id="desktop-popover" class="tb-popover" role="menu" hidden></div>
+          </div>
+
+          <span class="toolbar-div" aria-hidden="true"></span>
+          <button id="show-files" type="button" class="toolbar-btn" title="浏览当前机器文件" aria-label="文件系统" aria-pressed="false">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.8l1.3 1.5h4.9A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5v-7z"/></svg>
+            <span class="btn-text">文件</span>
+          </button>
+          <button id="show-host" type="button" class="toolbar-btn" title="查看机器硬件与实例信息" aria-label="本机信息" aria-pressed="false">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="11" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="11" height="4.5" rx="1.2"/><circle cx="5" cy="4.75" r=".7" fill="currentColor"/><circle cx="5" cy="11.25" r=".7" fill="currentColor"/></svg>
+            <span class="btn-text">机器</span>
+          </button>
+        </div>
+      </header>
+
+      <section id="decks" aria-label="终端与文档窗口区域"></section>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航">
+        <button type="button" data-mobile-tab="sessions" aria-pressed="false">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5l3 3-3 3M9.5 11.5h5"/><rect x="2" y="3" width="14" height="12" rx="2.2"/></svg>
+          <span>终端</span>
+        </button>
+        <button type="button" data-mobile-tab="workspace" aria-pressed="true">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="13" height="12" rx="2.2"/><path d="M9 3v12"/></svg>
+          <span>窗口</span>
+        </button>
+        <button type="button" data-mobile-tab="files" aria-pressed="false">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.2A1.7 1.7 0 0 1 4.2 3.5h3l1.5 1.8h5.1a1.7 1.7 0 0 1 1.7 1.7v6.3a1.7 1.7 0 0 1-1.7 1.7H4.2a1.7 1.7 0 0 1-1.7-1.7V5.2z"/></svg>
+          <span>文件</span>
+        </button>
+        <button type="button" data-mobile-tab="host" aria-pressed="false">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="12" height="5" rx="1.4"/><rect x="3" y="10" width="12" height="5" rx="1.4"/></svg>
+          <span>机器</span>
+        </button>
+      </nav>
+    </main>
+
+    <!-- Collapsible Right Inspector Drawer (Files & Host Info) -->
+    <aside class="inspector" id="inspector" aria-label="文件与机器面板" hidden>
+      <div class="panel-resizer resizer-left" id="resize-right" role="separator" aria-orientation="vertical" aria-label="调整右侧栏宽度" title="拖动调整宽度，双击还原"></div>
+
+      <section id="files-board" aria-label="文件系统">
+        <header class="panel-head">
+          <div class="panel-head-title">
+            <h2>文件浏览</h2>
+            <span id="files-lab-label" class="panel-sub"></span>
+          </div>
+          <div class="panel-head-acts">
+            <button id="refresh-files" type="button" class="icon-btn" aria-label="刷新目录" title="刷新目录">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.7"/><path d="M13.5 2.8v2.7h-2.7"/></svg>
+            </button>
+            <button id="close-inspector-files" type="button" class="icon-btn" aria-label="关闭文件面板" title="收起面板">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="file-actions">
+          <button id="parent-folder" type="button" class="icon-btn" aria-label="上级目录" title="上级目录">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5v-9M4.5 7L8 3.5 11.5 7"/></svg>
+          </button>
+          <div id="folder-path" class="crumbs" dir="auto">/</div>
+          <button id="upload-files" type="button" class="icon-btn" aria-label="上传文件" title="上传文件到当前目录">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.5v-7M4.8 6.5L8 3.3l3.2 3.2"/><path d="M3 11.5v1.3a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1.3"/></svg>
+          </button>
+          <input id="file-upload-input" type="file" multiple hidden>
+          <details id="file-menu">
+            <summary title="新建文件或打开原生工作区">
+              <span>新建</span>
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4.5l3 3 3-3"/></svg>
+            </summary>
+            <div class="menu-pop">
+              <button type="button" data-kind="python">Python 文件</button>
+              <button type="button" data-kind="text">文本文件</button>
+              <button type="button" data-kind="notebook">Notebook</button>
+              <button type="button" data-kind="directory">文件夹</button>
+              <hr>
+              <button type="button" data-kind="upload">上传文件…</button>
+              <button type="button" data-kind="native">原生 JupyterLab ↗</button>
+            </div>
+          </details>
+        </div>
+        <div class="file-search-wrap">
+          <svg class="search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.6 10.6L14 14"/></svg>
+          <input id="file-filter" type="search" placeholder="搜索文件名…" aria-label="筛选当前目录文件" autocomplete="off">
+        </div>
+        <div id="file-upload-status" class="file-upload-status" hidden></div>
+        <div class="scroll" id="file-list"></div>
+      </section>
+
+      <section id="host-board" aria-label="本机信息" hidden>
+        <header class="panel-head">
+          <div class="panel-head-title">
+            <h2 id="host-panel-title">机器详情</h2>
+            <span id="host-panel-sub" class="panel-sub"></span>
+          </div>
+          <div class="panel-head-acts">
+            <button class="icon-btn" id="copy-host" type="button" title="复制机器 IP" aria-label="复制机器 IP">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.8A1.3 1.3 0 0 0 9.2 2.5H3.8A1.3 1.3 0 0 0 2.5 3.8v5.4a1.3 1.3 0 0 0 1.3 1.3h1.7"/></svg>
+            </button>
+            <button class="icon-btn" id="edit-machine" type="button" aria-label="修改机器显示名称" title="修改机器显示名称">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5l2 2-7.5 7.5-2.8.8.8-2.8 7.5-7.5z"/></svg>
+            </button>
+            <button id="close-inspector-host" type="button" class="icon-btn" aria-label="关闭机器面板" title="收起面板">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="scroll" id="host-details"></div>
+        <div class="cfg-dock-resizer" id="resize-cfg-dock" role="separator" aria-orientation="horizontal" aria-controls="cfg-sync-panel" aria-label="调整 configure 同步区域高度" title="拖动调整高度，双击还原" tabindex="0"></div>
+        <section class="sb-cfg-dock" id="cfg-sync-panel" aria-label="configure 同步">
+          <div class="cfg-head">
+            <div class="cfg-title-wrap">
+              <h2>configure 同步</h2>
+              <span id="cfg-meta" class="cfg-meta" title="通过本地 git 版本与 BOS 中转同步">未检测</span>
+            </div>
+            <div class="cfg-head-acts">
+              <button id="cfg-drop-latest" type="button" class="cfg-mini-pill" title="一键把最新版本的机器投递到信箱准备广播">投递最新</button>
+              <span class="cfg-wget-wrap is-disabled" id="cfg-wget-wrap" title="需要同步最新">
+                <button id="cfg-wget" type="button" class="cfg-mini-pill cfg-wget-pill" title="需要同步最新" disabled>wget</button>
+              </span>
+              <button id="cfg-refresh" type="button" class="sb-mini-btn" title="重新检测各机器 configure 版本" aria-label="刷新 configure 状态">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.7"/><path d="M13.5 2.8v2.7h-2.7"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="cfg-matrix" class="cfg-matrix" role="list" aria-label="机器 configure 版本矩阵"></div>
+          <div id="cfg-mailbox" class="cfg-mailbox" aria-label="configure 广播信箱">
+            <div id="cfg-mailbox-empty" class="cfg-mailbox-empty">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5V14a1.5 1.5 0 0 0 1.5 1.5h10A1.5 1.5 0 0 0 15.5 14V9.5"/><path d="M2.5 9.5l2.2-5A1.5 1.5 0 0 1 6.1 3.5h5.8a1.5 1.5 0 0 1 1.4 1l2.2 5"/><path d="M2.5 9.5h4l1.2 2h2.6l1.2-2h4"/></svg>
+              <span>拖入机器到信箱广播 · 或拖到另一台机点对点安装</span>
+            </div>
+            <div id="cfg-mailbox-ready" class="cfg-mailbox-ready" hidden>
+              <div class="cfg-mailbox-staged">
+                <span class="cfg-mailbox-tag">广播源</span>
+                <strong id="cfg-staged-name"></strong>
+                <span id="cfg-staged-ver" class="cfg-staged-ver"></span>
+                <button id="cfg-clear-stage" type="button" class="cfg-stage-clear" title="清空信箱" aria-label="清空信箱">×</button>
+              </div>
+              <button id="cfg-send-all" type="button" class="cfg-send-btn">同步</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Register Machine / JupyterLab Modal -->
+  <dialog id="register-dialog" aria-labelledby="register-title">
+    <form id="register-form" method="post" autocomplete="off">
+      <div class="dialog-head">
+        <h2 id="register-title">接入 JupyterLab</h2>
+        <button type="button" data-close class="icon-btn" aria-label="关闭">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <label>JupyterLab 地址（含 token）
+        <input name="jupyter_url" type="url" required maxlength="2048" placeholder="http://10.x.x.x:8888/lab?token=…" spellcheck="false" autocapitalize="none" autocomplete="off" autofocus>
+      </label>
+      <p class="form-hint">粘贴完整链接即可。JLX 会加密保存 token、自动识别当前已打开的终端与机器硬件信息。</p>
+      <p role="alert" class="error"></p>
+      <div class="dialog-actions">
+        <button type="button" data-close>取消</button>
+        <button class="primary" type="submit">接入</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Save Static Desktop Snapshot Modal -->
+  <dialog id="preset-dialog" aria-labelledby="preset-title">
+    <form id="preset-form" method="post" autocomplete="off">
+      <div class="dialog-head">
+        <h2 id="preset-title">保存桌面快照</h2>
+        <button type="button" data-close class="icon-btn" aria-label="关闭">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <label>快照名称
+        <input name="preset_name" required maxlength="80" placeholder="例如：训练评估 loop1" autocomplete="off">
+      </label>
+      <div id="preset-preview" class="preset-preview"></div>
+      <p role="alert" class="error"></p>
+      <div class="dialog-actions">
+        <button type="button" data-close>取消</button>
+        <button class="primary" type="submit">保存快照</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Rename Alias Modal -->
+  <dialog id="alias-dialog" aria-labelledby="alias-title">
+    <form id="alias-form" method="post">
+      <div class="dialog-head">
+        <h2 id="alias-title">修改显示名称</h2>
+        <button type="button" data-close class="icon-btn" aria-label="关闭">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <label>显示名称
+        <input name="display_name" required maxlength="80">
+      </label>
+      <p role="alert" class="error"></p>
+      <div class="dialog-actions">
+        <button type="button" data-close>取消</button>
+        <button class="primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Destructive Confirm Modal -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form id="confirm-form" method="post">
+      <div class="dialog-head">
+        <h2 id="confirm-title">确认操作</h2>
+        <button type="button" data-close class="icon-btn" aria-label="关闭">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <p id="confirm-body" class="form-hint"></p>
+      <label id="confirm-extra-wrap" class="checkbox-row" hidden>
+        <input id="confirm-extra" type="checkbox">
+        <span id="confirm-extra-label"></span>
+      </label>
+      <p role="alert" class="error"></p>
+      <div class="dialog-actions">
+        <button type="button" data-close>取消</button>
+        <button id="confirm-submit" class="danger-solid" type="submit">确认</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Copy Fallback Modal -->
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <div class="dialog-head">
+      <h2 id="copy-title">复制内容</h2>
+      <button type="button" data-close class="icon-btn" aria-label="关闭">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+    <input id="copy-value" type="text" spellcheck="false" autocapitalize="none" autocomplete="off">
+  </dialog>
+
+  <!-- Terminal & Appearance Settings Modal -->
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form" method="dialog">
+      <div class="dialog-head">
+        <h2 id="settings-title">终端与显示设置</h2>
+        <button type="button" data-close class="icon-btn" aria-label="关闭">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+
+      <div class="settings-grid">
+        <label class="settings-field">
+          <span>终端等宽字体</span>
+          <select id="set-font-family" name="font_family"></select>
+        </label>
+
+        <div class="settings-row-2">
+          <div class="settings-field">
+            <span>字体大小 (10–24 px)</span>
+            <div class="set-stepper">
+              <button type="button" id="set-font-dec" aria-label="减小终端字号">−</button>
+              <strong id="set-font-val">14 px</strong>
+              <button type="button" id="set-font-inc" aria-label="增大终端字号">+</button>
+            </div>
+          </div>
+
+          <label class="settings-field">
+            <span>行高间距</span>
+            <select id="set-line-height" name="line_height">
+              <option value="1">1.0（紧凑 · JupyterLab 原生）</option>
+              <option value="1.1">1.1（标准）</option>
+              <option value="1.2">1.2（舒展）</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="settings-row-2">
+          <label class="settings-field">
+            <span>光标样式</span>
+            <select id="set-cursor-style" name="cursor_style">
+              <option value="block">方块 (Block)</option>
+              <option value="bar">竖线 (Bar)</option>
+              <option value="underline">下划线 (Underline)</option>
+            </select>
+          </label>
+
+          <label class="settings-field">
+            <span>本地回滚缓冲</span>
+            <select id="set-scrollback" name="scrollback">
+              <option value="1000">1,000 行</option>
+              <option value="5000">5,000 行（默认）</option>
+              <option value="10000">10,000 行</option>
+              <option value="20000">20,000 行</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="checkbox-row settings-check">
+          <input id="set-copy-on-select" type="checkbox" checked>
+          <span>滑动选中文本即自动复制 (copyOnSelect)</span>
+        </label>
+
+        <label class="checkbox-row settings-check">
+          <input id="set-cursor-blink" type="checkbox" checked>
+          <span>聚焦终端时光标闪烁</span>
+        </label>
+
+        <label class="checkbox-row settings-check">
+          <input id="set-canvas-renderer" type="checkbox" checked>
+          <span>Canvas 网格渲染（对齐中英表格 / 提升流畅度）</span>
+        </label>
+
+        <div class="settings-preview" id="settings-preview" aria-label="终端字体实时预览">
+          <div class="sp-line"><span class="sp-prompt">root@gpu-node</span>:<span class="sp-dir">~/workspace</span>$ python train.py --lr 3e-4</div>
+          <div class="sp-line">[step 1200] loss=0.4128 | throughput=14,820 tok/s<span class="sp-cursor" id="sp-cursor">█</span></div>
+        </div>
+      </div>
+
+      <div class="dialog-actions settings-actions">
+        <button type="button" id="settings-reset">恢复默认</button>
+        <button type="submit" class="primary">完成</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="cfg-conflict-dialog" class="modal">
+    <div class="modal-form">
+      <header class="dialog-head">
+        <h2>检测到目标机本地冲突</h2>
+        <button type="button" class="icon-btn" data-close aria-label="关闭">×</button>
+      </header>
+      <p class="dialog-sub">以下目标机器的 <code>~/configure</code> 有本地未提交改动或更新的提交，请选择处理方式：</p>
+      <div id="cfg-conflict-list" class="cfg-conflict-list"></div>
+      <div class="dialog-actions cfg-conflict-actions">
+        <button type="button" data-close>取消</button>
+        <button type="button" id="cfg-conflict-backup">先备份改动再覆盖</button>
+        <button type="button" id="cfg-conflict-skip" class="primary">跳过冲突机，继续同步</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="app-ctx-menu" class="app-ctx-menu" role="menu" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
