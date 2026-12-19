@@ -61,8 +61,8 @@ If you work across multiple GPU nodes or remote machines running JupyterLab, you
 ```bash
 git clone https://github.com/Xuan-World/JLabX.git
 cd JLabX
-uv sync --frozen --no-install-project
-PYTHONPATH=src .venv/bin/python -m jlab_manager
+uv sync
+uv run python -m jlab_manager
 ```
 
 Open `http://127.0.0.1:8765/` and paste your JupyterLab URL (including token) in the **Add Machine** dialog. JLX encrypts and stores the token locally on the server—upstream tokens never appear in browser URLs, localStorage, or API responses.
@@ -70,7 +70,7 @@ Open `http://127.0.0.1:8765/` and paste your JupyterLab URL (including token) in
 ### 2. Run on a Shared Host / Trusted LAN (Desktop + Mobile)
 
 ```bash
-uv run jlab-manager --host 0.0.0.0 --port 8660
+uv run python -m jlab_manager --host 0.0.0.0 --port 8660
 ```
 
 Then open `http://<host-ip>:8660/` from your laptop or phone.
@@ -109,7 +109,7 @@ All optional settings are configured via environment variables:
 
 ```bash
 # Backend unit tests
-PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
+uv run python -m unittest discover -s tests
 
 # Isolated Chromium end-to-end smoke suite (uses local mock fixtures; never touches live hosts)
 PLAYWRIGHT_CORE=/path/to/playwright-core CHROMIUM_PATH=/path/to/chrome node smoke.cjs

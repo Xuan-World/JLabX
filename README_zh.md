@@ -61,8 +61,8 @@
 ```bash
 git clone https://github.com/Xuan-World/JLabX.git
 cd JLabX
-uv sync --frozen --no-install-project
-PYTHONPATH=src .venv/bin/python -m jlab_manager
+uv sync
+uv run python -m jlab_manager
 ```
 
 在浏览器打开 `http://127.0.0.1:8765/`，在「添加机器」表单中粘贴带 Token 的完整 JupyterLab 地址即可。控制面会解析并加密保存 Token，后续浏览器地址栏、存储与 API 响应中均不再出现上游 Token。
@@ -70,7 +70,7 @@ PYTHONPATH=src .venv/bin/python -m jlab_manager
 ### 2. 可信内网直连启动（电脑 + 手机同时访问）
 
 ```bash
-uv run jlab-manager --host 0.0.0.0 --port 8660
+uv run python -m jlab_manager --host 0.0.0.0 --port 8660
 ```
 
 在电脑或手机浏览器中打开 `http://<主节点地址>:8660/` 即可直接使用。
@@ -109,7 +109,7 @@ uv run jlab-manager --host 0.0.0.0 --port 8660
 
 ```bash
 # 运行后端单元测试
-PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
+uv run python -m unittest discover -s tests
 
 # 运行隔离环境的 Chromium 端到端回归（使用本地 mock fixture，绝不触碰线上机器）
 PLAYWRIGHT_CORE=/path/to/playwright-core CHROMIUM_PATH=/path/to/chrome node smoke.cjs

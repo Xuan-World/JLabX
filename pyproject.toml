@@ -23,9 +23,6 @@ test = [
   "pytest-asyncio>=0.24,<1",
 ]
 
-[project.scripts]
-jlab-manager = "jlab_manager.app:main"
-
 [tool.hatch.build.targets.wheel]
 packages = ["src/jlab_manager"]
 
